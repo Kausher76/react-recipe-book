@@ -1,49 +1,60 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+
+const CUISINES = ['Indian', 'American', 'British', 'Chinese', 'Thai'];
 
 const Navbar = () => {
-  const [input, setInput] = useState("");
+  // Initial value is set by the script in public/index.html
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]').content =
+      theme === 'dark' ? '#121413' : '#ffffff';
+  }, [theme]);
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage blocked: the choice lasts until reload
+    }
+  };
+
   const navigate = useNavigate();
   const handleSubmit = (e) => {
     e.preventDefault();
-    navigate(`/search/${input}`)
-  }
-  return (
-    <>
-      <div className="nav">
-        <div className="left">
-          <h1>
-            <Link className="home" to={"/"}>
-              React Recipe App
-            </Link>
-          </h1>
-        </div>
+    const query = new FormData(e.target).get('q').trim();
+    if (query) navigate(`/search/${encodeURIComponent(query)}`);
+  };
 
-        <div className="search">
-        <form onSubmit={handleSubmit}>
-          <input  onChange={(e)=>setInput(e.target.value)} type="text" />
+  return (
+    <header className="header">
+      <div className="nav">
+        <Link className="logo" to="/">Recipe Book</Link>
+        <form role="search" onSubmit={handleSubmit}>
+          <input name="q" type="search" placeholder="Search recipes" aria-label="Search recipes" />
         </form>
-        </div>
-        <div className="right">
-          <Link to={`/category/indian`} className="home">
-            <div>Indian</div>
-          </Link> 
-          <Link to={`/category/american`} className="home">
-            <div>American</div>
-          </Link>
-          <Link to={`/category/british`} className="home">
-            <div>British</div>
-          </Link>
-          <Link to={`/category/chinese`} className="home">
-            <div>Chinese</div>
-          </Link>
-          <Link to={`/category/thai`} className="home">
-            <div>Thai</div>
-          </Link>
-        </div>
+        <nav aria-label="Cuisines">
+          {CUISINES.map((c) => (
+            <NavLink key={c} to={`/category/${c.toLowerCase()}`}>{c}</NavLink>
+          ))}
+        </nav>
+        <button
+          className="theme-toggle"
+          type="button"
+          onClick={toggleTheme}
+          aria-label="Dark mode"
+          aria-pressed={theme === 'dark'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+          </svg>
+        </button>
       </div>
-    </>
+    </header>
   );
 };
 

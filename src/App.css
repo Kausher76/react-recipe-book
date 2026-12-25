@@ -1,159 +1,324 @@
-body {
-  overflow: auto; /* Enable scrolling on the body */
+/* Mobile first; wider layouts are in the media queries at the bottom */
+
+main,
+.nav {
+  padding-inline: var(--gutter);
 }
 
-/* Ensure specific containers have overflow: hidden; if necessary */
-.myclass {
+main {
+  padding-block: 1.5rem 4rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.status {
+  padding-block: 3rem;
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip-path: inset(50%);
 }
 
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
 
+/* Header */
+.header {
+  border-bottom: 1px solid var(--line);
+}
 
-.nav{
-  background-color: #080857;
+.nav {
+  display: grid;
+  grid-template:
+    'logo toggle'
+    'search search'
+    'links links' / 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1rem;
+}
+
+.nav form {
+  grid-area: search;
+}
+
+.theme-toggle {
+  grid-area: toggle;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: inherit;
+  cursor: pointer;
+}
+
+.logo {
+  grid-area: logo;
+  justify-self: start;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nav input {
+  width: 100%;
+  height: 2.75rem;
+  padding-inline: 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit; /* 16px, so iOS does not zoom on focus */
+}
+
+.nav input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.nav nav {
+  grid-area: links;
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav nav::-webkit-scrollbar {
+  display: none;
+}
+
+.nav nav a {
+  padding-block: 0.65rem;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.nav nav a:focus-visible {
+  outline-offset: -2px;
+}
+
+.nav nav a:hover,
+.nav nav a.active {
+  color: var(--text);
+}
+
+.nav nav a.active {
+  border-color: var(--accent);
+}
+
+/* Featured recipe */
+.hero {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.hero img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.hero h2 {
+  margin: 0.25rem 0 1.25rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Recipe lists */
+.section {
+  margin-bottom: 3rem;
+}
+
+.section > h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1rem;
+}
+
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(42%, 220px);
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  /* Room for focus rings, which overflow would clip */
+  margin: -5px;
+  padding: 5px 5px 0.75rem;
+  scroll-padding-inline: 5px;
+}
+
+.row li {
+  scroll-snap-align: start;
+}
+
+.card {
+  display: block;
+  border-radius: var(--radius);
+  font-weight: 550;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 0.65rem;
+  border-radius: var(--radius);
+  transition: opacity 0.2s;
+}
+
+.card:hover img {
+  opacity: 0.85;
+}
+
+.card:hover span {
+  color: var(--accent);
+}
+
+/* Recipe page */
+.recipe {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.recipe-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.recipe h1 {
+  margin: 0.25rem 0 1.25rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.recipe h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.35rem;
+}
+
+.ingredients {
+  margin-bottom: 2rem;
+}
+
+.ingredients li {
   display: flex;
   justify-content: space-between;
-  width: 100vw;
-  height: 8vh;
-  padding: 5px;
-  overflow: hidden;
-  box-sizing: border-box;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.left{
-  display: flex;
-  align-items: center;
-  justify-content: center; 
-  
+.ingredients .muted {
+  text-align: right;
 }
 
-.search{
-  display: flex;
-  align-items: center;
-  justify-content: center; 
-} 
-.search input {
-  width: 35vw;
-  height: 2rem;
-
-}
-.right {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40%;
-} 
-.right div {
-  padding: 1rem;
-  font-size: 1.2rem;
-  font-weight: bold
-}
-.right div:hover {
-  background-color: rgb(18, 39, 157);
-  border-radius: 5%;
-}
-.maincontainer{
-  /* background-color: yellow; */
-  text-align: center;
-  align-items: center;
-  height: 56vh;
-  width: 90%;
-  margin: auto;
-}
-.slidercontainer {
-  margin: 1rem;
-}
-.slider img {
-  height: 18rem;
-  width: 23rem;
-  border-radius: 5%;
-  transition: transform 0.3s ease;
-}
-.slider {
-  display: flex;
-  justify-content: center;
-  align-items:center ;
-  margin: 2rem;
-  perspective: 1000px;
-}
-.slider img:hover {
-  transform: translateZ(70px);
-  
+.method p {
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
 }
 
-.trendingslider img{
-  height: 10rem;
-  width: 13rem;
-  transition: transform 0.3s ease;
-  border-radius: 5%;
-}
-.trending-container {
-  width: 98vw;
-  
-}
-.trendingslider{
-  display: flex;
-  justify-content: center;
-  align-items:center ;
-  margin: 2rem;
-  perspective: 1000px;
-}
-.trendingslider img:hover {
-  transform: translateZ(150px);
-  
-}
-.image img {
-  margin: 25px;
-  width: 350px;
-}
-.flex {
-  display: flex;
-  justify-content:space-around
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem 1.5rem;
+  }
 }
 
-.content button {
-  margin: 5px;
-  cursor: pointer;
+@media (min-width: 768px) {
+  .hero,
+  .recipe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem clamp(2rem, 5vw, 4rem);
+  }
 
+  /* One flow, so a long method continues under the ingredients */
+  .recipe-body {
+    grid-column: 1 / -1;
+    columns: 2;
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
 
-}
-.content {
-  margin-top: 11px;
-    width: 500px;
-    text-align: center;
-}
-.button-btn {
-  width: 120px;
-  height: 40px;
-  background-color: #d6a164;
-  border-radius: 5%;
-  box-shadow: none;
-  font-size: 1.2rem;
-  font-weight: bold;
+  .ingredients {
+    break-inside: avoid;
+  }
 
+  .recipe h2 {
+    break-after: avoid;
+  }
+
+  .method p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Keep photos from filling the whole screen on wide displays */
+  .hero img,
+  .recipe-image {
+    max-height: 65vh;
+  }
+
+  .hero,
+  .recipe > header {
+    align-items: center;
+    align-self: center;
+  }
 }
-.home {
-  color: white;
-  text-decoration: none;
+
+@media (min-width: 960px) {
+  .nav {
+    grid-template: 'logo search links toggle' / auto minmax(0, 1fr) auto auto;
+    gap: 2rem;
+    padding-top: 0;
+  }
+
+  .nav form {
+    max-width: 32rem;
+  }
+
+  .nav nav a {
+    padding-block: 1.4rem;
+  }
 }
-.grid {
-  width: 85%;
-  margin: auto;
-  display: grid;
-  gap: 3rem;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  margin-top: 1rem;
-  overflow-x: hidden;
+
+@media (min-width: 1500px) {
+  .recipe-body {
+    columns: 3;
+  }
 }
-.grid img {
-  width: 100%; /* Ensure images fill their grid cell */
-  max-width: 100%; /* Ensure images don't exceed their container */
-  overflow: hidden;
-}
-.myclass {
-  overflow: hidden;
-}
-.img {
-  margin: 5px;
-  padding: 5px;
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

@@ -1,26 +1,37 @@
-import React from 'react'
-import Home from './components/Home'
-import './App.css'
-import './index.css'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import './App.css';
+import {
+  BrowserRouter as Router, Routes, Route, useLocation, useNavigationType,
+} from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Home from './components/Home';
 import RecipeById from './components/RecipeById';
 import Category from './components/Category';
 import Search from './components/Search';
 
-const App = () => {
-  return (
-    <>
-    <Router>
-      <Routes>
-        <Route exact path='/' element ={<Home/>}/> 
-        <Route exact path='/:idMeal' element ={<RecipeById/>}/>
-        <Route exact path='/category/:name' element={<Category/>}/>
-        <Route exact path='/search/:name' element={<Search/>}/>
-      </Routes>
-    </Router>
-      
-    </>
-  )
-}
+// Start new pages at the top, but let back/forward keep their position
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  const type = useNavigationType();
+  useEffect(() => {
+    if (type !== 'POP') window.scrollTo(0, 0);
+  }, [pathname, type]);
+  return null;
+};
 
-export default App
+const App = () => (
+  <Router>
+    <ScrollToTop />
+    <Navbar />
+    <main>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/:idMeal" element={<RecipeById />} />
+        <Route path="/category/:name" element={<Category />} />
+        <Route path="/search/:name" element={<Search />} />
+      </Routes>
+    </main>
+  </Router>
+);
+
+export default App;
