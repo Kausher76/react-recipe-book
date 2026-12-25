@@ -1,7 +1,12 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
+import { Play } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Status, Trending } from './Meals';
 import useMeals from '../useMeals';
+
+const HEADING = 'mb-4 break-after-avoid text-lg font-medium tracking-tight';
 
 const RecipeById = () => {
   const { idMeal } = useParams();
@@ -9,40 +14,51 @@ const RecipeById = () => {
 
   return (
     <>
-      {meal ? (
-        <article className="recipe">
-          <img className="recipe-image" src={meal.strMealThumb} alt={meal.strMeal} />
-          <header>
-            <p className="muted">
+      {!meal && <Status status={status} empty="Recipe not found." />}
+      {status === 'loading' && <Skeleton className="mb-16 h-[60vh] rounded-lg" />}
+      {meal && (
+        <article className="mb-20 grid gap-8 md:gap-y-12 md:grid-cols-2 md:gap-x-12">
+          <img
+            src={meal.strMealThumb}
+            alt={meal.strMeal}
+            className="aspect-4/3 w-full rounded-lg bg-muted object-cover md:max-h-[60vh]"
+          />
+          <header className="flex flex-col items-start gap-4 self-center">
+            <p className="text-sm text-muted-foreground">
               {[meal.strArea, meal.strCategory].filter(Boolean).join(' · ')}
             </p>
-            <h1>{meal.strMeal}</h1>
+            <h1 className="text-3xl font-medium tracking-tight text-balance wrap-anywhere md:text-5xl">
+              {meal.strMeal}
+            </h1>
             {meal.strYoutube && (
-              <a className="button" href={meal.strYoutube} target="_blank" rel="noreferrer">
-                Watch video
-              </a>
+              <Button asChild variant="link" className="h-10 px-0 text-base has-data-[icon=inline-start]:pl-0">
+                <a href={meal.strYoutube} target="_blank" rel="noreferrer">
+                  <Play data-icon="inline-start" /> Watch video
+                </a>
+              </Button>
             )}
           </header>
-          <div className="recipe-body">
-            <section className="ingredients">
-              <h2>Ingredients</h2>
+          {/* One flow, so a long method continues under the ingredients */}
+          <div className="recipe-body gap-12 md:col-span-2 md:columns-2 2xl:columns-3">
+            <section className="mb-8 break-inside-avoid">
+              <h2 className={HEADING}>Ingredients</h2>
               <ul>
                 {getIngredients(meal).map(({ name, measure }, i) => (
-                  <li key={i}>
+                  <li key={i} className="grid grid-cols-[minmax(6rem,1fr)_3fr] gap-4 py-1.5">
+                    <span className="text-muted-foreground">{measure}</span>
                     <span>{name}</span>
-                    <span className="muted">{measure}</span>
                   </li>
                 ))}
               </ul>
             </section>
             <section className="method">
-              <h2>Method</h2>
-              {getSteps(meal.strInstructions || '').map((p, i) => <p key={i}>{p}</p>)}
+              <h2 className={HEADING}>Method</h2>
+              {getSteps(meal.strInstructions || '').map((p, i) => (
+                <p key={i} className="mb-4 leading-7 wrap-anywhere [orphans:3] [widows:3]">{p}</p>
+              ))}
             </section>
           </div>
         </article>
-      ) : (
-        <Status status={status} empty="Recipe not found." />
       )}
       <Trending />
     </>

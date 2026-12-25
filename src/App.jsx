@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react';
-import './App.css';
 import {
   BrowserRouter as Router, Routes, Route, useLocation, useNavigationType,
 } from 'react-router-dom';
@@ -23,7 +22,7 @@ const App = () => (
   <Router>
     <ScrollToTop />
     <Navbar />
-    <main>
+    <main className="px-4 py-6 md:px-8 lg:px-10">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/:idMeal" element={<RecipeById />} />

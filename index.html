@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Set the theme before first paint: saved choice, else the device setting
+      (function () {
+        var saved;
+        try { saved = localStorage.getItem('theme'); } catch (e) {}
+        document.documentElement.classList.toggle(
+          'dark', saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Browse and search recipes from around the world"
+    />
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    
+    <link rel="manifest" href="/manifest.json" />
+    
+    <title>Recipe Book</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/index.jsx"></script>
+  </body>
+</html>

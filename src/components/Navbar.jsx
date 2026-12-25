@@ -1,27 +1,28 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Moon, Search, Sun } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 
 const CUISINES = ['Indian', 'American', 'British', 'Chinese', 'Thai'];
 
 const Navbar = () => {
-  // Initial value is set by the script in public/index.html
-  const [theme, setTheme] = useState(document.documentElement.dataset.theme);
+  const navigate = useNavigate();
+  // Initial value is set by the script in index.html
+  const [dark, setDark] = useState(document.documentElement.classList.contains('dark'));
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content =
-      theme === 'dark' ? '#121413' : '#ffffff';
-  }, [theme]);
+    document.documentElement.classList.toggle('dark', dark);
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#0a0a0a' : '#ffffff';
+  }, [dark]);
   const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
+    setDark(!dark);
     try {
-      localStorage.setItem('theme', next);
+      localStorage.setItem('theme', dark ? 'light' : 'dark');
     } catch {
       // Storage blocked: the choice lasts until reload
     }
   };
 
-  const navigate = useNavigate();
   const handleSubmit = (e) => {
     e.preventDefault();
     const query = new FormData(e.target).get('q').trim();
@@ -29,30 +30,52 @@ const Navbar = () => {
   };
 
   return (
-    <header className="header">
-      <div className="nav">
-        <Link className="logo" to="/">Recipe Book</Link>
-        <form role="search" onSubmit={handleSubmit}>
-          <input name="q" type="search" placeholder="Search recipes" aria-label="Search recipes" />
+    <header className="z-10 bg-background lg:sticky lg:top-0">
+      <div className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-3 px-4 py-4 md:px-8 lg:grid-cols-[auto_minmax(0,1fr)_auto_auto] lg:px-10">
+        <Link to="/" className="justify-self-start text-lg font-medium tracking-tight">
+          Recipe Book
+        </Link>
+        <form
+          role="search"
+          onSubmit={handleSubmit}
+          className="relative order-1 col-span-2 lg:order-none lg:col-span-1 lg:max-w-lg"
+        >
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            name="q"
+            type="search"
+            placeholder="Search recipes"
+            aria-label="Search recipes"
+            className="h-10 border-transparent bg-muted pl-9 dark:bg-muted"
+          />
         </form>
-        <nav aria-label="Cuisines">
+        <nav
+          aria-label="Cuisines"
+          className="order-2 col-span-2 -mx-2 flex gap-1 overflow-x-auto p-1 [scrollbar-width:none] lg:order-none lg:col-span-1 lg:mx-0"
+        >
           {CUISINES.map((c) => (
-            <NavLink key={c} to={`/category/${c.toLowerCase()}`}>{c}</NavLink>
+            <Button
+              key={c}
+              asChild
+              variant="ghost"
+              size="lg"
+              className="font-normal text-muted-foreground hover:bg-transparent aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:underline-offset-8 dark:hover:bg-transparent"
+            >
+              <NavLink to={`/category/${c.toLowerCase()}`}>{c}</NavLink>
+            </Button>
           ))}
         </nav>
-        <button
-          className="theme-toggle"
-          type="button"
+        <Button
+          variant="ghost"
+          size="icon"
+          className="size-10"
           onClick={toggleTheme}
           aria-label="Dark mode"
-          aria-pressed={theme === 'dark'}
-          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-pressed={dark}
+          title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
         >
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
-            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
-          </svg>
-        </button>
+          {dark ? <Sun /> : <Moon />}
+        </Button>
       </div>
     </header>
   );
